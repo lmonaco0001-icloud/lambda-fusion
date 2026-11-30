@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09051b">
-<title>Lambda Fusion — 2.29 · Proportional Challenge Investment</title>
+<meta name="theme-color" content="#090713">
+<title>Lambda Fusion — 2.30 · Visual Identity</title>
 <!-- 2.19: persist completed match event archives and browse previous journeys. -->
 <style>
 :root{color-scheme:dark;--bg:#09051b;--panel:#17102f;--line:#604386;--violet:#a65cff;--pink:#ed69d4;--cyan:#23d7ed;--text:#f8f5ff;--muted:#a99bc9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -442,6 +442,169 @@ body {
 /* 2.22 — explicit minimum tile value on reward cells */
 .pickup-action{font-size:clamp(7px,1.8vw,9px)!important;letter-spacing:.02em!important;padding:2px 4px!important;white-space:nowrap}
 .cell.pickup-target{position:relative}
+
+/* 2.30 — Visual identity layer. Presentation only: gameplay, economy and state logic remain unchanged. */
+:root{
+ --bg:#09051b;--panel:#17102f;--line:#493765;--violet:#a65cff;--pink:#d77be8;
+ --cyan:#23d7ed;--text:#f8f5ff;--muted:#a99bc9;
+}
+html,body{background:#070510}
+.app{
+ background:
+  radial-gradient(ellipse at 50% 0%,#57358b35 0,transparent 39%),
+  radial-gradient(ellipse at 100% 72%,#16465b16 0,transparent 35%),
+  linear-gradient(180deg,#0d0919 0%,#0b0815 58%,#090713 100%);
+}
+.app:before{opacity:.22}
+.header{height:68px}
+.brand{gap:10px}
+.brand-mark{
+ width:36px;height:36px;border:1px solid #c6a8ff55;border-radius:11px;
+ background:linear-gradient(145deg,#a65cff,#58349a);
+ box-shadow:0 4px 18px #8b5bd633,inset 0 1px #ffffff55;
+}
+.brand small{color:#d0c2e8;letter-spacing:.2em;font-size:8px}
+.score-pill{
+ min-width:132px;height:49px;border:1px solid #7e5bb1;
+ background:linear-gradient(180deg,#201633,#130e20);
+ box-shadow:0 5px 18px #0004,inset 0 1px #ffffff12;
+ color:#75e8f4;text-shadow:0 0 12px #23d7ed55;
+}
+.score-caption{color:#9d91b3;letter-spacing:.24em}
+.icon-btn{
+ border-radius:11px;border:1px solid #ffffff20;background:#ffffff08;
+ color:#d8c9ef;transition:background .18s,border-color .18s,transform .18s;
+}
+.icon-btn:hover{background:#a65cff20;border-color:#a65cff88}
+.mission{color:#a99bc9;letter-spacing:.16em}
+.mission strong{color:#e9e0f8}
+.board-shell{
+ padding:9px;border-radius:19px;
+ border:1px solid #594574;
+ background:linear-gradient(145deg,#1b1529,#100d19);
+ box-shadow:0 14px 34px #0005,inset 0 1px #ffffff0c;
+}
+.board{gap:7px}
+.cell{
+ border-color:#ffffff12;border-radius:10px;
+ background:linear-gradient(145deg,#211b2c,#171321);
+ transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.cell:before{border-color:#ffffff07}
+.tile{
+ border-radius:9px;
+ box-shadow:inset 0 1px #ffffff80,inset 0 -4px #00000024,0 2px 5px #0002;
+ transition:filter .16s,box-shadow .16s;
+}
+.v2{background:linear-gradient(145deg,#e9e2f7,#c6b8df)}
+.v4{background:linear-gradient(145deg,#c4f1f3,#78cbd2)}
+.v8{background:linear-gradient(145deg,#c3d9f8,#7fa5df)}
+.v16{background:linear-gradient(145deg,#d4c2f4,#9d80d4)}
+.v32{background:linear-gradient(145deg,#f0c8e5,#d28dbd)}
+.v64{background:linear-gradient(145deg,#f2c1cb,#d77d91)}
+.v128{background:linear-gradient(145deg,#f3dfb1,#d5ad69)}
+.v256{background:linear-gradient(145deg,#d0e9c3,#91c27f)}
+.v512{background:linear-gradient(145deg,#b9e8d9,#70bda7)}
+.v1024{background:linear-gradient(145deg,#f3e7a9,#d5bd64)}
+.v2048{
+ background:linear-gradient(145deg,#fff0b2,#e9bf55);
+ box-shadow:inset 0 1px #fff,inset 0 -4px #0002,0 0 16px #ffd36a55;
+}
+.rift{
+ box-shadow:0 0 9px currentColor,inset 0 0 9px currentColor;
+ background:#100d1beF;
+}
+.rift.duplicate{color:#63e6a5}
+.rift.destroy{color:#ff687f}
+.rift.transform{color:#69c9ff}
+.rift-label{background:#110d1b;border-radius:5px}
+.wallet-item{
+ border-color:#ffffff18;border-radius:10px;
+ background:linear-gradient(145deg,#1c1729,#120f1c);
+ box-shadow:inset 0 1px #ffffff08;
+}
+.wallet-value{font-size:14px}
+.stats{gap:7px}
+.stat{
+ border:1px solid #ffffff17;border-radius:10px;
+ background:linear-gradient(145deg,#1b1627,#120f1b);
+ box-shadow:inset 0 1px #ffffff08;
+}
+.stat label{color:#a99bc9;letter-spacing:.14em}
+.stat strong{color:#f1ebfb}
+.progress-meta{color:#b5a8ca}
+.progress-track{background:#211a2d;border:1px solid #ffffff0c}
+.progress-track span{background:linear-gradient(90deg,#a65cff,#23d7ed);box-shadow:0 0 10px #23d7ed44}
+.controls{gap:7px}
+.dir{
+ border:1px solid #594574;border-radius:10px;
+ background:linear-gradient(145deg,#211a30,#15111f);
+ box-shadow:0 3px 8px #0003,inset 0 1px #ffffff0b;
+ transition:transform .14s,background .14s,border-color .14s;
+}
+.dir:active{transform:scale(.96);background:#35244d}
+.queue-line{color:#b9adcd}
+.next-tile{
+ border:1px solid #8c69bd;background:#2b2040;color:#f4edff;
+ box-shadow:0 0 10px #a65cff22;
+}
+.message{
+ border:1px solid #ffffff12;border-radius:9px;
+ background:#171321;color:#b9aecb;
+}
+.actions{gap:6px}
+.action{
+ border:1px solid #594574;border-radius:9px;
+ background:linear-gradient(145deg,#211a30,#15111f);
+ color:#d7cce8;letter-spacing:.04em;
+ transition:transform .14s,border-color .14s,background .14s;
+}
+.action:hover{border-color:#9872c8;background:#2a203b}
+.action:active{transform:scale(.98)}
+.action.primary{
+ border-color:#9270c4;
+ background:linear-gradient(110deg,#67449a,#385b70);
+ color:#fff;box-shadow:0 4px 14px #0003,inset 0 1px #ffffff25;
+}
+.action:disabled{opacity:.42}
+.pickup-hint{color:#f0ce78;text-shadow:none}
+.mechanic-legend{color:#aaa0bb}
+.board-caption{color:#8f849f}
+.risk-challenge-panel{
+ border:1px solid #8c69bd66;border-radius:12px;
+ background:linear-gradient(110deg,#251a38,#151b27);
+ box-shadow:inset 0 1px #ffffff0a;
+}
+.risk-head strong{color:#e9d8ff}
+.risk-progress-track{background:#0c0912}
+.risk-progress-fill{background:linear-gradient(90deg,#a65cff,#23d7ed)}
+.footer{color:#8f849f}
+.overlay{backdrop-filter:blur(8px);background:#05030bcc}
+.dialog{
+ border:1px solid #6c528d;border-radius:16px;
+ background:linear-gradient(145deg,#21182f,#100d19);
+ box-shadow:0 20px 60px #0009;
+}
+.dialog h2{color:#f3eaff}
+.dialog p{color:#b9aecb}
+.dialog-actions button{
+ border:1px solid #594574;border-radius:9px;
+ background:#211a30;
+}
+.toast{
+ border:1px solid #8c69bd;background:#21182f;
+ box-shadow:0 10px 30px #0008;
+}
+button:focus-visible{outline:2px solid #52d9ed;outline-offset:3px}
+@media (max-width:380px){
+ .header{height:64px}
+ .brand-mark{width:33px;height:33px}
+ .score-pill{min-width:112px;height:45px;font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
