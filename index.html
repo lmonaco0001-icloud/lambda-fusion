@@ -54,26 +54,26 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 .collectible.frozen{opacity:.38;filter:grayscale(1);animation:none!important;box-shadow:none!important}
 .pickup-action.frozen{color:#c2b8d2;background:#211d2a;border-color:#8e849b;letter-spacing:0}
 .pickup-burst{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:1000;white-space:nowrap;text-shadow:0 2px 5px #000,0 0 10px currentColor;pointer-events:none;animation:pickupBurst .9s ease-out forwards}
-.pickup-burst.coin{color:#ffd34e}.pickup-burst.energy{color:#55dceb}.pickup-burst.fragment{color:#ff776d}
+.pickup-burst.coin{color:#ffd34e}.pickup-burst.fragment{color:#ff776d}
 .wallet-item.rewarded{animation:walletReward .65s ease-out}
 @keyframes collectibleFloat{50%{transform:translate(-50%,-58%) scale(1.08);box-shadow:0 0 13px currentColor,0 0 25px currentColor}}
 @keyframes pickupBurst{0%{opacity:0;transform:translate(-50%,10%) scale(.65)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%) scale(1.25)}}
 @keyframes walletReward{0%{transform:scale(1);box-shadow:0 0 0 transparent}35%{transform:scale(1.09);box-shadow:0 0 20px currentColor;border-color:currentColor}100%{transform:scale(1);box-shadow:0 0 0 transparent}}
 @keyframes pulse{50%{opacity:.45;transform:scale(.88)}}
-.pickup-hint{min-height:17px;margin:4px 0 2px;text-align:center;color:#ffd76a;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 0 8px #ffd34e55}.mechanic-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 9px;margin:5px 2px 0;color:#a99bc9;font-size:8px}.mechanic-legend b{font-size:12px;margin-right:2px}.legend-portal{color:#63e6a5}.legend-destroy{color:#ff687f}.legend-transform{color:#69d9ff}.legend-coin{color:#ffd34e}.legend-energy{color:#55dceb}.legend-fragment{color:#ff776d}
+.pickup-hint{min-height:17px;margin:4px 0 2px;text-align:center;color:#ffd76a;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 0 8px #ffd34e55}.mechanic-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 9px;margin:5px 2px 0;color:#a99bc9;font-size:8px}.mechanic-legend b{font-size:12px;margin-right:2px}.legend-portal{color:#63e6a5}.legend-destroy{color:#ff687f}.legend-transform{color:#69d9ff}.legend-coin{color:#ffd34e}.legend-fragment{color:#ff776d}
 .board-caption{text-align:center;font-size:8px;color:#8e80b4;letter-spacing:.18em;margin-top:9px}
 .wallet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0 8px}
 .wallet-item{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 3px;border:1px solid #60448699;border-radius:11px;background:linear-gradient(145deg,#1d1238dd,#100a25dd)}
 .wallet-icon{font-size:18px;line-height:1;filter:drop-shadow(0 0 5px currentColor)}
 .wallet-value{font-size:13px;font-weight:950;font-variant-numeric:tabular-nums;color:#fff;overflow:hidden;text-overflow:ellipsis}
-.wallet-item.coins .wallet-icon{color:#ffd34e}.wallet-item.energy .wallet-icon{color:#55dceB}.wallet-item.fragments .wallet-icon{color:#ff776d}
+.wallet-item.coins .wallet-icon{color:#ffd34e}.wallet-item.fragments .wallet-icon{color:#ff776d}
 .cell{isolation:isolate}
 .cell.pickup-target{border:2px solid #ffd34e!important;box-shadow:inset 0 0 18px #ffd34e35,0 0 12px #ffd34e66;background:linear-gradient(145deg,#4a371d99,#24172dcc)!important;animation:pickupTargetPulse 1.05s ease-in-out infinite}
 .cell.pickup-target:before{inset:5px;border:1px dashed #ffd34e88}
 .collectible{position:absolute;z-index:3;right:3px;top:3px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:#100923eF;border:1px solid currentColor;box-shadow:0 0 10px currentColor;pointer-events:none;animation:pulse 1s ease-in-out infinite}
 .collectible .pickup-ttl{position:absolute;right:-7px;top:-8px;min-width:16px;height:16px;padding:0 3px;border-radius:10px;background:#fff;color:#34220a;font-size:9px;display:grid;place-items:center;font-weight:1000;box-shadow:0 0 7px currentColor}
 @keyframes pickupTargetPulse{50%{box-shadow:inset 0 0 25px #ffd34e55,0 0 20px #ffd34eaa}}
-.collectible.coin{color:#ffd34e}.collectible.energy{color:#55dceb}.collectible.fragment{color:#ff776d}
+.collectible.coin{color:#ffd34e}.collectible.fragment{color:#ff776d}
 .collectible.frozen{opacity:.38;filter:grayscale(1);animation:none!important;box-shadow:none!important}
 .pickup-action.frozen{color:#c2b8d2;background:#211d2a;border-color:#8e849b;letter-spacing:0}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:11px 1px 7px}
@@ -298,7 +298,7 @@ body{height:100dvh;min-height:0;touch-action:pan-x pan-y}
 .cell.pickup-target{--pickup-color:#ffd34e;border-color:var(--pickup-color)!important;box-shadow:inset 0 0 18px color-mix(in srgb,var(--pickup-color) 20%,transparent),0 0 12px color-mix(in srgb,var(--pickup-color) 42%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--pickup-color) 16%,#17102e),#100b25)!important;animation:pickupTargetPulseTyped 1.05s ease-in-out infinite}
 .cell.pickup-target:before{inset:5px;border:1px dashed color-mix(in srgb,var(--pickup-color) 65%,transparent)}
 .cell.pickup-target.coin{--pickup-color:#ffd34e}
-.cell.pickup-target.energy{--pickup-color:#55dceb}
+
 .cell.pickup-target.fragment{--pickup-color:#ff776d}
 .board > .cell .pickup-action{color:var(--pickup-color,#ffd34e);border-color:color-mix(in srgb,var(--pickup-color,#ffd34e) 70%,transparent);box-shadow:0 0 7px color-mix(in srgb,var(--pickup-color,#ffd34e) 25%,transparent)}
 @keyframes pickupTargetPulseTyped{50%{box-shadow:inset 0 0 25px color-mix(in srgb,var(--pickup-color) 30%,transparent),0 0 20px color-mix(in srgb,var(--pickup-color) 65%,transparent)}}
@@ -1256,8 +1256,12 @@ html,body{background:#05040a;color:var(--text)}
   if(collectedCount)matchStats.movesWithCollection++;
   if(portalWasActivated)matchStats.movesWithPortal++;
   if(merges){
-   // Fusões geram coletas de moedas. Durante desafios, a geração fica suspensa.
-   if(!activeRiskChallenge)spawnCollectible("coin");
+   // Mantém a probabilidade original de moedas; a chance antes destinada à energia não gera coleta.
+   if(!activeRiskChallenge){
+    const maxTile=Math.max(0,...board.filter(Boolean).map(t=>t.value));
+    const coinChance=maxTile>=1024?0.25:maxTile>=512?0.40:maxTile>=128?0.60:0.80;
+    if(Math.random()<coinChance)spawnCollectible("coin");
+   }
   }
   matchBestFusion=Math.max(matchBestFusion,largestFusion);
   const challengeResult=updateRiskChallenge(Math.max(largestFusion,lastPortalOutputValue));
