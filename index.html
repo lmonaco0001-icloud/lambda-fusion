@@ -782,6 +782,10 @@ html,body{background:#05040a;color:var(--text)}
  const matchStats={movesWithFusion:0,movesWithoutFusion:0,movesWithCollection:0,movesWithPortal:0,totalFusions:0};
  let matchCoinsEarned=0,matchEligibleCoins=0,matchBestFusion=0,challengeStage=0,challengeOpportunityShown=false,activeRiskChallenge=null,lastPortalOutputValue=0;
  const RISK_UNLOCK_COINS=5;
+ const CHALLENGE_INVESTMENT_PERCENT=0.15;
+ const CHALLENGE_MIN_INVESTMENT=3;
+ const CHALLENGE_MAX_INVESTMENT=15;
+ const CHALLENGE_REWARD_MULTIPLIER=1.4;
  const MAX_CHALLENGE_STAGES=5;
  function getChallengeStage(index){
   if(!Number.isInteger(index)||index<0||index>=MAX_CHALLENGE_STAGES)return null;
@@ -1119,34 +1123,35 @@ html,body{background:#05040a;color:var(--text)}
  function offerRiskChallenge(){
   const stage=getChallengeStage(challengeStage);
   if(!stage||challengeOpportunityShown||activeRiskChallenge||over)return;
+  // A carteira persistente libera a primeira etapa; as seguintes continuam vinculadas ao desempenho.
   const unlocked=challengeStage===0
-   ?matchCoinsEarned>=stage.unlockCoins
+   ?inventory.coins>=RISK_UNLOCK_COINS
    :matchBestFusion>=stage.unlockFusion;
   if(!unlocked)return;
-  // Investimento proporcional às moedas elegíveis obtidas nesta partida.
+  // O investimento considera apenas moedas elegíveis obtidas nesta partida.
   // Prêmios de desafios não entram na base; o valor é congelado ao abrir a oportunidade.
   const investmentBase=matchEligibleCoins;
-  const calculatedEntry=Math.max(5,Math.floor(investmentBase*0.30));
+  const calculatedEntry=Math.min(CHALLENGE_MAX_INVESTMENT,Math.max(CHALLENGE_MIN_INVESTMENT,Math.floor(investmentBase*CHALLENGE_INVESTMENT_PERCENT)));
   const entry=Math.min(calculatedEntry,inventory.coins);
-  // Não oferecer aposta inferior ao mínimo nem consumir a etapa por saldo insuficiente.
-  if(entry<5||inventory.coins<calculatedEntry){challengeOpportunityShown=false;return}
-  const reward=entry*2;
+  // Não oferecer desafio se a carteira não comportar o investimento calculado.
+  if(inventory.coins<calculatedEntry){challengeOpportunityShown=false;return}
+  const reward=Math.floor(entry*CHALLENGE_REWARD_MULTIPLIER);
   challengeOpportunityShown=true;
   const unlockText=challengeStage===0
-   ?`Você obteve ${investmentBase} moedas elegíveis nesta partida.`
+   ?`Sua carteira possui ${inventory.coins} moedas.`
    :`Você alcançou uma fusão de ${stage.unlockFusion}. Base elegível: ${investmentBase} moedas.`;
-  showDialog(`Novo desafio · etapa ${challengeStage+1}/${MAX_CHALLENGE_STAGES}`,`${unlockText} Investimento: 30% da base (${investmentBase} × 30%), limitado ao mínimo de 5 moedas: ${entry}. Prêmio potencial: ${reward} moedas. Produza uma peça de ${stage.target} ou mais nos próximos ${stage.moves} movimentos. Se falhar, perde o investimento.`,[
+  showDialog(`Novo desafio · etapa ${challengeStage+1}/${MAX_CHALLENGE_STAGES}`,`${unlockText} Investimento: ${Math.round(CHALLENGE_INVESTMENT_PERCENT*100)}% da base elegível (${investmentBase}), limitado entre ${CHALLENGE_MIN_INVESTMENT} e ${CHALLENGE_MAX_INVESTMENT} moedas: ${entry}. Prêmio total: ${reward} moedas (multiplicador de ${CHALLENGE_REWARD_MULTIPLIER.toLocaleString("pt-BR")}×). Produza uma peça de ${stage.target} ou mais nos próximos ${stage.moves} movimentos. Se falhar, perde o investimento.`,[
    {label:"Recusar",action:()=>{closeDialog();challengeStage++;challengeOpportunityShown=false;toast("Desafio recusado. A próxima oportunidade depende de um novo marco.")}},
    {label:`Arriscar ${entry} moedas`,primary:true,action:()=>{
     if(inventory.coins<entry){closeDialog();challengeOpportunityShown=false;toast(`Saldo insuficiente. A etapa ${challengeStage+1} continua disponível.`);return}
     if(!spendResource("coins",entry,"challenge")){closeDialog();challengeOpportunityShown=false;toast("Saldo insuficiente. O desafio continuará disponível quando houver moedas suficientes.");return}
-    recordEvent("INVESTIMENTO EM DESAFIO",`Desafio ${challengeStage+1}: base elegível ${investmentBase}, percentual 30%, investimento de ${entry} moedas. Prêmio potencial: ${reward} moedas.`,{operation:"challenge-entry",eligibleCoins:investmentBase,percentage:30,cost:entry,reward});
-    activeRiskChallenge={movesLeft:stage.moves,totalMoves:stage.moves,target:stage.target,bestFusion:0,entry,reward,investmentBase,investmentPercent:30,stage:challengeStage};
-    closeDialog();render();toast(`DESAFIO ATIVO: produza ${stage.target}+ em até ${stage.moves} movimentos · −${stage.entry} ◉.`);
+    recordEvent("INVESTIMENTO EM DESAFIO",`Desafio ${challengeStage+1}: base elegível ${investmentBase}, percentual ${Math.round(CHALLENGE_INVESTMENT_PERCENT*100)}%, investimento de ${entry} moedas. Prêmio potencial: ${reward} moedas.`,{operation:"challenge-entry",eligibleCoins:investmentBase,percentage:CHALLENGE_INVESTMENT_PERCENT*100,cost:entry,reward,rewardMultiplier:CHALLENGE_REWARD_MULTIPLIER});
+    activeRiskChallenge={movesLeft:stage.moves,totalMoves:stage.moves,target:stage.target,bestFusion:0,entry,reward,investmentBase,investmentPercent:CHALLENGE_INVESTMENT_PERCENT*100,rewardMultiplier:CHALLENGE_REWARD_MULTIPLIER,stage:challengeStage};
+    closeDialog();render();toast(`DESAFIO ATIVO: produza ${stage.target}+ em até ${stage.moves} movimentos · −${entry} ◉.`);
    }}
   ]);
  }
- function updateRiskChallenge(largestProducedValue){
+function updateRiskChallenge(largestProducedValue){
   if(!activeRiskChallenge)return null;
   const c=activeRiskChallenge;
   const previousBest=c.bestFusion;
