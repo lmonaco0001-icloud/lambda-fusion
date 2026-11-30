@@ -755,7 +755,7 @@ html,body{background:#05040a;color:var(--text)}
  <button class="dir" data-dir="down" aria-label="Mover para baixo">↓</button>
  <button class="dir" data-dir="right" aria-label="Mover para direita">→</button>
 </div>
-<div class="queue-line"><span><span id="nextTileLabel">PRÓXIMA PEÇA</span> <span class="next-tile" id="nextTile">2</span></span><span id="riftInfo">ANOMALIAS: 0</span></div><div class="message" id="portalGuide">Atravesse um portal para ativar seu efeito. Cada portal dura 3 movimentos. O Estabilizador Temporal custa 3 fragmentos λ e pode acrescentar até 3 movimentos, respeitando o limite total de 6.</div>
+<div class="queue-line"><span><span id="nextTileLabel">PRÓXIMA PEÇA</span> <span class="next-tile" id="nextTile">2</span></span><span id="riftInfo">ANOMALIAS: 0</span></div><div class="message" id="portalGuide">Atravesse um portal para ativar seu efeito. Cada portal dura 3 movimentos. O Estabilizador Temporal custa 12 fragmentos λ e pode acrescentar até 3 movimentos, respeitando o limite total de 6.</div>
 <div class="actions">
  <button class="action" id="undo" disabled>↶ DESFAZER</button>
  <button class="action" id="portalHelp">✦ EVENTOS</button>
@@ -952,7 +952,9 @@ html,body{background:#05040a;color:var(--text)}
   if(type==="coin"&&activeRiskChallenge)return false;
   if(collectibles.length>=MAX_COLLECTIBLES){queueCollectible(type);return false}
   const spaces=eligibleSpawnCells();
-  const target=pos!==null&&spaces.includes(pos)?pos:spaces[Math.floor(Math.random()*spaces.length)];
+  // Permite que o portal de destruição gere a coleta na célula que acabou de liberar.
+  const requestedCellAvailable=pos!==null&&Number.isInteger(pos)&&pos>=0&&pos<25&&!board[pos]&&!collectibles.some(item=>item.pos===pos)&&rifts.every(r=>r.pos===pos);
+  const target=requestedCellAvailable?pos:spaces[Math.floor(Math.random()*spaces.length)];
   if(target===undefined){queueCollectible(type);return false}
   collectibles.push({type,pos:target,ttl:4});return true;
  }
@@ -1049,7 +1051,7 @@ html,body{background:#05040a;color:var(--text)}
    const pos=spaces[Math.floor(Math.random()*spaces.length)];board[pos]={value:tile.value};addReward("coins",5,"portal");const msg=`${tile.value} copiada para outra célula. +5 moedas e +1 fragmento λ.`;recordEvent("PORTAL ×",msg,{operation:"duplicate",value:tile.value,position:pos});return `DUPLICAÇÃO! ${msg}`;
   }
   if(rift.type==="destroy"){
-   const lost=tile.value;board[rift.pos]=null;createCollectible("fragment",rift.pos);const msg=`Peça ${lost} consumida; célula liberada e fragmento λ disponível para coleta.`;recordEvent("PORTAL −",msg,{operation:"destroy",value:lost,position:rift.pos});return `DESTRUIÇÃO! ${msg}`;
+   const lost=tile.value;board[rift.pos]=null;createCollectible("fragment",rift.pos);const msg=`Peça ${lost} consumida; célula liberada e fragmento λ posicionado para coleta.`;recordEvent("PORTAL −",msg,{operation:"destroy",value:lost,position:rift.pos});return `DESTRUIÇÃO! ${msg}`;
   }
   const before=tile.value;tile.value*=2;lastPortalOutputValue=tile.value;score+=tile.value;addReward("energy",1);const msg=`${before} transformada em ${tile.value}. +${tile.value} pontos, +1 energia e +1 fragmento λ.`;recordEvent("PORTAL ↑",msg,{operation:"transform",inputValue:before,outputValue:tile.value,points:tile.value});return `TRANSFORMAÇÃO! ${msg}`;
  }
@@ -1373,8 +1375,8 @@ html,body{background:#05040a;color:var(--text)}
    else finishBlockedGame();
   }
  }
- function probability(){showDialog("Eventos e recompensas","A cada movimento válido existe 18% de chance de surgir um portal, desde que não exista outro ativo. Portais duram até 3 movimentos. Ativar qualquer portal concede 1 fragmento λ; duplicação também concede 10 moedas; transformação concede 1 energia. Fusões concedem moedas conforme o valor formado; fusões de 32 ou mais também concedem energia. No máximo duas coletas ficam no tabuleiro ao mesmo tempo, uma por tipo. Para recolher: moeda exige peça 4+, energia 8+ e fragmento λ 16+. Peças menores não consomem o item; a coleta continua contando seu prazo. Recompensas adicionais aguardam na fila e aparecem quando uma coleta é recolhida ou expira.",[ {label:"Entendi",primary:true,action:closeDialog}]);}
- function help(){showDialog("Como jogar Lambda Fusion",`1. Deslize o tabuleiro ou use as setas.\n\n2. Peças iguais se fundem e dobram de valor.\n\n3. Depois de cada movimento válido surge uma peça: 2 em 80% dos casos ou 4 em 20%.\n\n4. Existe 18% de chance de aparecer um portal, desde que não haja outro ativo. Ele dura até 3 movimentos.\n\n5. Portais: × duplica a peça e concede moedas; − consome a peça e libera espaço; ↑ dobra o valor e concede energia. Ativar qualquer portal concede fragmento λ.\n\n6. Habilidade λ: sintetize manualmente um portal por 5 fragmentos, escolhendo uma célula vazia. A síntese não consome movimento nem gera recompensas extras.\\n\\n7. Fusões concedem moedas; fusões de 32 ou mais também concedem energia. Coletas aparecem no tabuleiro: ◉ moedas, ϟ energia e ✦ fragmentos λ. Encoste uma peça na célula para recolher. Os recursos permanecem entre partidas.\n\n8. Colapso de emergência: se o tabuleiro bloquear e você tiver 15 fragmentos λ, poderá remover a linha central ou a coluna central uma única vez por partida. A ação não concede recompensas nem desloca as demais peças.\n\nObjetivo: alcançar 2048. Se não houver movimentos possíveis e o colapso não for utilizado, a partida termina.`,[{label:"Entendi",primary:true,action:closeDialog}]);}
+ function probability(){showDialog("Eventos e recompensas","A cada movimento válido existe 18% de chance de surgir um portal, desde que não exista outro ativo. Portais duram até 3 movimentos. Ativar qualquer portal concede 1 fragmento λ; duplicação concede 5 moedas; transformação concede 1 energia. Fusões podem gerar uma coleta de moeda ou energia; fusões de 32 ou mais também concedem 1 energia diretamente. Recolher uma moeda concede 3 moedas. No máximo duas coletas ficam no tabuleiro ao mesmo tempo, uma por tipo. Para recolher: moeda exige peça 4+, energia 8+ e fragmento λ 16+. Peças menores não consomem o item; a coleta continua contando seu prazo. Recompensas adicionais aguardam na fila e aparecem quando uma coleta é recolhida ou expira.",[ {label:"Entendi",primary:true,action:closeDialog}]);}
+ function help(){showDialog("Como jogar Lambda Fusion",`1. Deslize o tabuleiro ou use as setas.\n\n2. Peças iguais se fundem e dobram de valor.\n\n3. Depois de cada movimento válido surge uma peça: 2 em 80% dos casos ou 4 em 20%.\n\n4. Existe 18% de chance de aparecer um portal, desde que não haja outro ativo. Ele dura até 3 movimentos.\n\n5. Portais: × duplica a peça e concede moedas; − consome a peça e libera espaço; ↑ dobra o valor e concede energia. Ativar qualquer portal concede fragmento λ.\n\n6. Habilidade λ: sintetize manualmente um portal por 20 fragmentos, escolhendo uma célula vazia. A síntese não consome movimento nem gera recompensas extras.\\n\\n7. Fusões podem gerar uma coleta de moeda ou energia; fusões de 32 ou mais também concedem 1 energia diretamente. Recolher uma moeda concede 3 moedas. Coletas aparecem no tabuleiro: ◉ moedas, ϟ energia e ✦ fragmentos λ. Encoste uma peça na célula para recolher. Os recursos permanecem entre partidas.\n\n8. Colapso de emergência: se o tabuleiro bloquear e você tiver 15 fragmentos λ, poderá remover a linha central ou a coluna central uma única vez por partida. A ação não concede recompensas nem desloca as demais peças.\n\nObjetivo: alcançar 2048. Se não houver movimentos possíveis e o colapso não for utilizado, a partida termina.`,[{label:"Entendi",primary:true,action:closeDialog}]);}
  // Keyboard controls.
  document.addEventListener("keydown",e=>{
   const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
