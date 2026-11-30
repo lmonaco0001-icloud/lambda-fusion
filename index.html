@@ -703,6 +703,25 @@ html,body{background:#05040a;color:var(--text)}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* 2.30.2 — Fix flex ordering for descendants flattened from .board-shell. */
+.content>.board-shell>.board-caption,
+.content>.board-shell>#pickupHint,
+.content>.board-shell>.mechanic-legend{display:block}
+.content>.board-shell>.board-caption{order:4}
+.content>.board-shell>#pickupHint{order:5}
+.content>.board-shell>.mechanic-legend{order:6;display:flex}
+.content>.wallet{order:7}
+.content>.risk-challenge-panel{order:8}
+.content>.stats{order:9}
+.content>.progress-wrap{order:10}
+.content>.controls{order:11}
+.content>.queue-line{order:12}
+.content>#portalGuide{order:13}
+.content>.actions{order:14}
+.content>#message{order:15}
+.content>.footer{order:16}
+
 </style>
 </head>
 <body>
