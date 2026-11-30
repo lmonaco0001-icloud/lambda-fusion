@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 .collectible:after{content:attr(data-label);position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:7px;letter-spacing:.06em;font-weight:900;color:currentColor;background:#100923;border:1px solid currentColor;border-radius:5px;padding:2px 4px;white-space:nowrap}
 .collectible .pickup-ttl{position:absolute;right:-7px;top:-8px;min-width:16px;height:16px;padding:0 3px;border-radius:10px;background:#fff;color:#34220a;font-size:9px;display:grid;place-items:center;font-weight:1000;box-shadow:0 0 7px currentColor}
 @keyframes pickupTargetPulse{50%{box-shadow:inset 0 0 25px #ffd34e55,0 0 20px #ffd34eaa}}
-.collectible.coin{color:#ffd34e}.collectible.energy{color:#55dceb}.collectible.fragment{color:#ff776d}
+.collectible.coin{color:#ffd34e}.collectible.fragment{color:#ff776d}
 .collectible.frozen{opacity:.38;filter:grayscale(1);animation:none!important;box-shadow:none!important}
 .pickup-action.frozen{color:#c2b8d2;background:#211d2a;border-color:#8e849b;letter-spacing:0}
 .pickup-burst{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:1000;white-space:nowrap;text-shadow:0 2px 5px #000,0 0 10px currentColor;pointer-events:none;animation:pickupBurst .9s ease-out forwards}
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 @keyframes pulse{50%{opacity:.45;transform:scale(.88)}}
 .pickup-hint{min-height:17px;margin:4px 0 2px;text-align:center;color:#ffd76a;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 0 8px #ffd34e55}.mechanic-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 9px;margin:5px 2px 0;color:#a99bc9;font-size:8px}.mechanic-legend b{font-size:12px;margin-right:2px}.legend-portal{color:#63e6a5}.legend-destroy{color:#ff687f}.legend-transform{color:#69d9ff}.legend-coin{color:#ffd34e}.legend-energy{color:#55dceb}.legend-fragment{color:#ff776d}
 .board-caption{text-align:center;font-size:8px;color:#8e80b4;letter-spacing:.18em;margin-top:9px}
-.wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 8px}
+.wallet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0 8px}
 .wallet-item{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 3px;border:1px solid #60448699;border-radius:11px;background:linear-gradient(145deg,#1d1238dd,#100a25dd)}
 .wallet-icon{font-size:18px;line-height:1;filter:drop-shadow(0 0 5px currentColor)}
 .wallet-value{font-size:13px;font-weight:950;font-variant-numeric:tabular-nums;color:#fff;overflow:hidden;text-overflow:ellipsis}
@@ -735,11 +735,10 @@ html,body{background:#05040a;color:var(--text)}
 <section class="board-shell"><div class="board" id="board" role="grid" aria-label="Tabuleiro 5 por 5"></div><div class="board-caption">DESLIZE PARA COMBINAR · 5 × 5</div><div id="pickupHint" class="pickup-hint" aria-live="polite">COLETAS: mova uma peça até o item para recolher</div>
 <div class="mechanic-legend" aria-label="Legenda de portais e coletas">
  <span><b class="legend-portal">×</b> Duplica</span><span><b class="legend-destroy">−</b> Destrói</span><span><b class="legend-transform">↑</b> Transforma</span>
- <span><b class="legend-coin">◉</b> Moedas</span><span><b class="legend-energy">ϟ</b> Energia</span><span><b class="legend-fragment">✦</b> Fragmento λ</span>
+ <span><b class="legend-coin">◉</b> Moedas</span><span><b class="legend-fragment">✦</b> Fragmento λ</span>
 </div></section>
 <section class="wallet" aria-label="Coleção permanente">
  <div class="wallet-item coins"><span class="wallet-icon">◉</span><span class="wallet-value" id="coins">0</span></div>
- <div class="wallet-item energy"><span class="wallet-icon">ϟ</span><span class="wallet-value" id="energy">0</span></div>
  <div class="wallet-item fragments"><span class="wallet-icon">✦</span><span class="wallet-value" id="fragments">0</span></div>
 </section>
 <section class="stats">
@@ -760,7 +759,6 @@ html,body{background:#05040a;color:var(--text)}
  <button class="action" id="portalHelp">✦ EVENTOS</button>
  <button class="action" id="lambdaAbility">✦ SINTETIZAR</button>
  <button class="action" id="temporalStabilizer">⏳ ESTABILIZAR</button>
- <button class="action" id="energyOperations">ϟ OPERAÇÕES</button>
  <button class="action" id="probability">◉ CHANCES</button>
  <button class="action primary" id="newGame">NOVA</button>
 </div>
@@ -796,10 +794,10 @@ html,body{background:#05040a;color:var(--text)}
   };
  }
  const MAX_COLLECTIBLES=2;
- const inventory={coins:0,energy:0,fragments:0};
- const ECONOMY_COSTS={synthesize:20,stabilize:12,collapse:15,recalibrate:20,reinforcePickup:30};
- const RESOURCE_KEYS=["coins","energy","fragments"];
- const economyLedger={earned:{coins:0,energy:0,fragments:0},spent:{coins:0,energy:0,fragments:0},coinSources:{collection:0,fusion:0,portal:0,challenge:0,other:0}};
+ const inventory={coins:0,fragments:0};
+ const ECONOMY_COSTS={synthesize:20,stabilize:12,collapse:15};
+ const RESOURCE_KEYS=["coins","fragments"];
+ const economyLedger={earned:{coins:0,fragments:0},spent:{coins:0,fragments:0},coinSources:{collection:0,fusion:0,portal:0,challenge:0,other:0}};
  
  const milestones=new Set();
  const feedbackEvents=[];
@@ -821,7 +819,7 @@ html,body{background:#05040a;color:var(--text)}
  function safeGet(k,d){try{return Number(localStorage.getItem(k))||d}catch{return d}}
  function safeSet(k,v){try{localStorage.setItem(k,String(v))}catch{}}
  best=safeGet("lambda-fusion-best",0);
- try{const saved=JSON.parse(localStorage.getItem(INVENTORY_KEY)||"{}");for(const k of Object.keys(inventory))inventory[k]=Math.max(0,Number(saved[k])||0);(saved.milestones||[]).forEach(x=>milestones.add(Number(x)));if(saved.economyLedger){for(const b of ["earned","spent"])for(const k of RESOURCE_KEYS)economyLedger[b][k]=Math.max(0,Number(saved.economyLedger[b]?.[k])||0);for(const k of Object.keys(economyLedger.coinSources))economyLedger.coinSources[k]=Math.max(0,Number(saved.economyLedger.coinSources?.[k])||0)}}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(INVENTORY_KEY)||"{}");for(const k of RESOURCE_KEYS)inventory[k]=Math.max(0,Number(saved[k])||0);(saved.milestones||[]).forEach(x=>milestones.add(Number(x)));if(saved.economyLedger){for(const b of ["earned","spent"])for(const k of RESOURCE_KEYS)economyLedger[b][k]=Math.max(0,Number(saved.economyLedger[b]?.[k])||0);for(const k of Object.keys(economyLedger.coinSources))economyLedger.coinSources[k]=Math.max(0,Number(saved.economyLedger.coinSources?.[k])||0)}}catch{}
  function saveInventory(){try{localStorage.setItem(INVENTORY_KEY,JSON.stringify({...inventory,milestones:[...milestones],economyLedger}))}catch{}}
  function spendResource(type,amount,source="other"){if(!RESOURCE_KEYS.includes(type)||!Number.isFinite(amount)||amount<=0||inventory[type]<amount)return false;inventory[type]-=amount;economyLedger.spent[type]+=amount;saveInventory();return true;}
  function awardMilestone(value){if([256,512,1024,2048].includes(value)&&!milestones.has(value)){milestones.add(value);saveInventory();toast(`MARCO ${value} ALCANÇADO`)}}
@@ -830,7 +828,7 @@ html,body{background:#05040a;color:var(--text)}
   inventory[type]+=amount;
   if(type==="coins"){matchCoinsEarned+=amount;if(source==="collection"||source==="portal")matchEligibleCoins+=amount;economyLedger.coinSources[source in economyLedger.coinSources?source:"other"]+=amount;}if(RESOURCE_KEYS.includes(type))economyLedger.earned[type]+=amount;
   saveInventory();
-  const el=document.querySelector(".wallet-item."+({coins:"coins",energy:"energy",fragments:"fragments"}[type]));
+  const el=document.querySelector(".wallet-item."+({coins:"coins",fragments:"fragments"}[type]));
   if(el){el.classList.remove("rewarded");void el.offsetWidth;el.classList.add("rewarded");setTimeout(()=>el.classList.remove("rewarded"),700)}
  }
  function updateBest(){if(score>best){best=score;safeSet("lambda-fusion-best",best)}}
@@ -838,7 +836,7 @@ html,body{background:#05040a;color:var(--text)}
  function randomTile(){return Math.random()<.8?2:4}
  function emptyCells(b=board){const out=[];for(let i=0;i<25;i++)if(!b[i])out.push(i);return out}
  function saveState(){history.push({board:clone(board),score,turns,rifts:clone(rifts),collectibles:clone(collectibles),pendingCollectibles:clone(pendingCollectibles),pendingSpawns:clone(pendingSpawns),matchStats:clone(matchStats),inventory:clone(inventory),economyLedger:clone(economyLedger),matchCoinsEarned,matchEligibleCoins,matchBestFusion,challengeStage,challengeOpportunityShown,activeRiskChallenge:clone(activeRiskChallenge),eventLog:clone(eventLog),eventArchive:clone(eventArchive),nextValue,won,over,emergencyCollapseUsed});if(history.length>1)history.shift()}
- function restoreState(s){board=s.board;score=s.score;turns=s.turns;rifts=s.rifts;collectibles=s.collectibles||[];pendingCollectibles=[...new Set(s.pendingCollectibles||[])].filter(type=>["coin","energy","fragment"].includes(type));pendingSpawns=s.pendingSpawns||[];if(s.matchStats)Object.assign(matchStats,s.matchStats);if(s.inventory)Object.assign(inventory,s.inventory);if(s.economyLedger){for(const b of ["earned","spent"])for(const k of RESOURCE_KEYS)economyLedger[b][k]=Number(s.economyLedger[b]?.[k])||0;for(const k of Object.keys(economyLedger.coinSources))economyLedger.coinSources[k]=Number(s.economyLedger.coinSources?.[k])||0;}matchCoinsEarned=s.matchCoinsEarned||0;matchEligibleCoins=s.matchEligibleCoins??matchCoinsEarned;matchBestFusion=s.matchBestFusion||0;challengeStage=s.challengeStage||0;challengeOpportunityShown=!!s.challengeOpportunityShown;activeRiskChallenge=s.activeRiskChallenge||null;eventLog=s.eventLog||[];eventArchive=s.eventArchive||clone(eventLog);emergencyCollapseUsed=!!s.emergencyCollapseUsed;emergencyPromptPending=false;saveInventory();nextValue=s.nextValue;won=s.won;over=s.over}
+ function restoreState(s){board=s.board;score=s.score;turns=s.turns;rifts=s.rifts;collectibles=(s.collectibles||[]).filter(item=>item&&["coin","fragment"].includes(item.type));pendingCollectibles=[...new Set(s.pendingCollectibles||[])].filter(type=>["coin","fragment"].includes(type));pendingSpawns=s.pendingSpawns||[];if(s.matchStats)Object.assign(matchStats,s.matchStats);if(s.inventory)for(const k of RESOURCE_KEYS)inventory[k]=Math.max(0,Number(s.inventory[k])||0);if(s.economyLedger){for(const b of ["earned","spent"])for(const k of RESOURCE_KEYS)economyLedger[b][k]=Number(s.economyLedger[b]?.[k])||0;for(const k of Object.keys(economyLedger.coinSources))economyLedger.coinSources[k]=Number(s.economyLedger.coinSources?.[k])||0;}matchCoinsEarned=s.matchCoinsEarned||0;matchEligibleCoins=s.matchEligibleCoins??matchCoinsEarned;matchBestFusion=s.matchBestFusion||0;challengeStage=s.challengeStage||0;challengeOpportunityShown=!!s.challengeOpportunityShown;activeRiskChallenge=s.activeRiskChallenge||null;eventLog=s.eventLog||[];eventArchive=s.eventArchive||clone(eventLog);emergencyCollapseUsed=!!s.emergencyCollapseUsed;emergencyPromptPending=false;saveInventory();nextValue=s.nextValue;won=s.won;over=s.over}
  function idx(r,c){return r*N+c}
  function lineIndices(dir,n){const a=[];for(let k=0;k<N;k++){if(dir==="left")a.push(idx(n,k));if(dir==="right")a.push(idx(n,N-1-k));if(dir==="up")a.push(idx(k,n));if(dir==="down")a.push(idx(N-1-k,n));}return a}
  function tileClass(v){return "v"+v}
@@ -859,8 +857,8 @@ html,body{background:#05040a;color:var(--text)}
   $("board").innerHTML=board.map((v,i)=>{
    const tile=v?`<div class="tile ${tileClass(v.value)}">${v.value}</div>`:"";
    const r=riftMap.get(i),portal=r?`<span class="rift ${portalMeta[r.type].className}" aria-label="Portal de ${portalMeta[r.type].name}, requer peça ${portalRequirement(r.type)} ou maior, ${r.ttl} movimentos">${portalMeta[r.type].symbol}<small class="rift-ttl">${r.ttl}</small><small class="rift-label">${r.type==="duplicate"?"DUPLICA":r.type==="destroy"?"DESTRÓI":"DOBRA"} · ${portalRequirement(r.type)}+ · ${r.ttl}M</small></span>`:"";
-   const item=collectibles.find(x=>x.pos===i),itemMeta={coin:["◉","coin"],energy:["ϟ","energy"],fragment:["✦","fragment"]};
-   const labels={coin:"MOEDAS",energy:"ENERGIA",fragment:"FRAGMENTO λ"};
+   const item=collectibles.find(x=>x.pos===i),itemMeta={coin:["◉","coin"],fragment:["✦","fragment"]};
+   const labels={coin:"MOEDAS",fragment:"FRAGMENTO λ"};
    const required=item?collectibleRequirement(item.type):0;
    const coinFrozen=!!(activeRiskChallenge&&item?.type==="coin");
    const pickup=item?`<span class="collectible ${itemMeta[item.type][1]} ${coinFrozen?"frozen":""}" data-label="${labels[item.type]}" aria-label="${labels[item.type]}${coinFrozen?", indisponível durante o desafio":`, exige peça ${required} ou maior, ${item.ttl} movimentos restantes`}">${itemMeta[item.type][0]}${coinFrozen?"":`<small class="pickup-ttl">${item.ttl}</small>`}</span><small class="pickup-action ${coinFrozen?"frozen":""}">${coinFrozen?"BLOQUEADA NO DESAFIO":`REQUER ${required}+`}</small>`:"";
@@ -870,7 +868,7 @@ html,body{background:#05040a;color:var(--text)}
   // Eventos visuais são consumidos neste render: nunca reaparecem em renders posteriores.
   feedbackEvents.length=0;
   $("score").textContent=score.toLocaleString("pt-BR");
-  for(const k of Object.keys(inventory))$(k).textContent=inventory[k].toLocaleString("pt-BR");
+  for(const k of RESOURCE_KEYS)$(k).textContent=inventory[k].toLocaleString("pt-BR");
   $("best").textContent=Math.max(best,score).toLocaleString("pt-BR");
   $("moveCount").textContent=turns;
   $("portalCount").textContent=rifts.length;
@@ -896,10 +894,10 @@ html,body{background:#05040a;color:var(--text)}
   }
   const hint=$("pickupHint");
   if(hint){
-   const shortNames={coin:"MOEDA",energy:"ENERGIA",fragment:"FRAGMENTO"};
+   const shortNames={coin:"MOEDA",fragment:"FRAGMENTO"};
    const active=collectibles.map(x=>`${shortNames[x.type]}: ${x.ttl} mov.`).join(" · ");
    const waiting=pendingCollectibles.length?` · +${pendingCollectibles.length} aguardando`:"";
-   hint.textContent=collectibles.length?`COLETAS ${collectibles.length}/${MAX_COLLECTIBLES} · ${active}${waiting} · REQUISITOS: MOEDA 4+ · ENERGIA 8+ · λ 16+`:
+   hint.textContent=collectibles.length?`COLETAS ${collectibles.length}/${MAX_COLLECTIBLES} · ${active}${waiting} · REQUISITOS: MOEDA 4+ · λ 16+`:
     pendingCollectibles.length?`RECOMPENSAS AGUARDANDO ESPAÇO · ${pendingCollectibles.length}`:"COLETAS: mova uma peça até o item para recolher";
   }
   $("turns").textContent=`MOVIMENTOS ${turns}`;
@@ -933,13 +931,13 @@ html,body{background:#05040a;color:var(--text)}
   }
   return placed>0;
  }
- const collectibleMinimum={coin:4,energy:8,fragment:16};
+ const collectibleMinimum={coin:4,fragment:16};
  function collectibleRequirement(type){return collectibleMinimum[type]||Infinity}
  function hasCollectibleType(type){
   return collectibles.some(item=>item.type===type)||pendingCollectibles.includes(type);
  }
  function queueCollectible(type){
-  if(!["coin","energy","fragment"].includes(type)||hasCollectibleType(type))return false;
+  if(!["coin","fragment"].includes(type)||hasCollectibleType(type))return false;
   // Durante desafios, novas coletas de moedas não são geradas nem enfileiradas.
   if(type==="coin"&&activeRiskChallenge)return false;
   pendingCollectibles.push(type);
@@ -947,7 +945,7 @@ html,body{background:#05040a;color:var(--text)}
  }
  function createCollectible(type,pos=null){
   // Exclusividade por recurso: uma coleta ativa ou pendente de cada tipo.
-  if(!["coin","energy","fragment"].includes(type)||hasCollectibleType(type))return false;
+  if(!["coin","fragment"].includes(type)||hasCollectibleType(type))return false;
   if(type==="coin"&&activeRiskChallenge)return false;
   if(collectibles.length>=MAX_COLLECTIBLES){queueCollectible(type);return false}
   const spaces=eligibleSpawnCells();
@@ -959,7 +957,7 @@ html,body{background:#05040a;color:var(--text)}
  }
  function flushPendingCollectibles(){
   // Descarta duplicatas antigas/inválidas e promove somente tipos ainda ausentes.
-  pendingCollectibles=[...new Set(pendingCollectibles)].filter(type=>["coin","energy","fragment"].includes(type)&&!collectibles.some(item=>item.type===type));
+  pendingCollectibles=[...new Set(pendingCollectibles)].filter(type=>["coin","fragment"].includes(type)&&!collectibles.some(item=>item.type===type));
   while(pendingCollectibles.length&&collectibles.length<MAX_COLLECTIBLES){
    const nextIndex=activeRiskChallenge?pendingCollectibles.findIndex(type=>type!=="coin"):0;
    if(nextIndex<0)return; // Preserva moedas pendentes até o desafio terminar.
@@ -971,7 +969,7 @@ html,body{background:#05040a;color:var(--text)}
   }
  }
  function spawnCollectible(type){
-  const names={coin:"MOEDA",energy:"ENERGIA",fragment:"FRAGMENTO λ"};
+  const names={coin:"MOEDA",fragment:"FRAGMENTO λ"};
   if(hasCollectibleType(type))return false;
   const placed=createCollectible(type);
   toast(placed?`NOVA COLETA: ${names[type]}.`:`RECOMPENSA ${names[type]} AGUARDANDO ESPAÇO.`);
@@ -979,7 +977,7 @@ html,body{background:#05040a;color:var(--text)}
  }
  function collectAtOccupiedCells(){
   const remaining=[],messages=[];
-  const rewards={coin:["coins",3,"+3 ◉"],energy:["energy",1,"+1 ϟ"],fragment:["fragments",1,"+1 ✦"]};
+  const rewards={coin:["coins",3,"+3 ◉"],fragment:["fragments",1,"+1 ✦"]};
   for(const item of collectibles){
    // Moedas já presentes ficam preservadas e congeladas durante o desafio.
    if(activeRiskChallenge&&item.type==="coin"){
@@ -989,12 +987,12 @@ html,body{background:#05040a;color:var(--text)}
    const tile=board[item.pos];
    if(tile&&tile.value>=collectibleRequirement(item.type)){
     const [kind,amount,label]=rewards[item.type];addReward(kind,amount,item.type==="coin"?"collection":"other");
-    recordEvent("COLETA",`${item.type==="coin"?"Moedas":item.type==="energy"?"Energia":"Fragmento λ"} recolhido por peça ${tile.value}: +${amount} ${kind}.`,{resource:kind,amount,tileValue:tile.value,minimumValue:collectibleRequirement(item.type),position:item.pos});
+    recordEvent("COLETA",`${item.type==="coin"?"Moedas":"Fragmento λ"} recolhido por peça ${tile.value}: +${amount} ${kind}.`,{resource:kind,amount,tileValue:tile.value,minimumValue:collectibleRequirement(item.type),position:item.pos});
     feedbackEvents.push({pos:item.pos,type:item.type,text:label});
-    messages.push(item.type==="coin"?"+3 MOEDAS":item.type==="energy"?"+1 ENERGIA":"+1 FRAGMENTO λ");
+    messages.push(item.type==="coin"?"+3 MOEDAS":"+1 FRAGMENTO λ");
    }else{
     if(tile&&tile.value<collectibleRequirement(item.type)&&item.lastRejectedValue!==tile.value){
-     recordEvent("COLETA RECUSADA",`Peça ${tile.value} insuficiente para ${item.type==="coin"?"moedas":item.type==="energy"?"energia":"fragmento λ"}; exige ${collectibleRequirement(item.type)} ou maior.`,{resource:item.type,tileValue:tile.value,minimumValue:collectibleRequirement(item.type),position:item.pos});
+     recordEvent("COLETA RECUSADA",`Peça ${tile.value} insuficiente para ${item.type==="coin"?"moedas":"fragmento λ"}; exige ${collectibleRequirement(item.type)} ou maior.`,{resource:item.type,tileValue:tile.value,minimumValue:collectibleRequirement(item.type),position:item.pos});
      item.lastRejectedValue=tile.value;
     }
     if(item.ttl>1)remaining.push({...item,ttl:item.ttl-1});
@@ -1008,7 +1006,7 @@ html,body{background:#05040a;color:var(--text)}
  function eventCategory(type){
   if(type==="FUSÃO")return "fusion";
   if(type.startsWith("PORTAL"))return "portal";
-  if(["SÍNTESE λ","ESTABILIZAÇÃO TEMPORAL","COLAPSO DE EMERGÊNCIA","OPERAÇÃO DE ENERGIA","INVESTIMENTO EM DESAFIO"].includes(type))return "ability";
+  if(["SÍNTESE λ","ESTABILIZAÇÃO TEMPORAL","COLAPSO DE EMERGÊNCIA","INVESTIMENTO EM DESAFIO"].includes(type))return "ability";
   if(type.startsWith("COLETA")||type.startsWith("RECOMPENSA"))return "pickup";
   return "other";
  }
@@ -1036,7 +1034,7 @@ html,body{background:#05040a;color:var(--text)}
   const options=[`<option value="current" ${!selected?"selected":""}>Partida atual</option>`,...completedMatches.map(m=>`<option value="${escapeHTML(m.id)}" ${selected&&String(selected.id)===String(m.id)?"selected":""}>${new Date(m.date).toLocaleString("pt-BR")} · ${m.turns} mov. · ${m.score.toLocaleString("pt-BR")} pts</option>`)].join("");
   const matchMeta=selected?`<div class="event-match-meta">Partida encerrada · ${escapeHTML(selected.reason)} · Maior peça: ${selected.highestTile.toLocaleString("pt-BR")}${selected.stats?` · Sem fusão: ${selected.stats.movesWithoutFusion} · Com coleta: ${selected.stats.movesWithCollection}`:""}</div>`:`<div class="event-match-meta">Partida em andamento · histórico completo até o momento</div>`;
   const host=$("dialogText");host.className="event-dashboard";
-  host.innerHTML=`<div class="event-match-select"><label for="eventMatchSelect">JORNADA</label><select id="eventMatchSelect">${options}</select></div>${matchMeta}<div class="event-kpis"><div class="event-kpi"><b>${source.length}</b><small>EVENTOS NA PARTIDA</small></div><div class="event-kpi"><b>${counts.fusion}</b><small>FUSÕES</small></div><div class="event-kpi"><b>${counts.portal}</b><small>EVENTOS DE PORTAL</small></div><div class="event-kpi"><b>${counts.ability}</b><small>HABILIDADES</small></div></div><div class="event-section-title">ECONOMIA TOTAL · NESTE DISPOSITIVO</div><div class="event-kpis"><div class="event-kpi"><b>${economyLedger.earned.coins.toLocaleString("pt-BR")} / ${economyLedger.spent.coins.toLocaleString("pt-BR")}</b><small>MOEDAS · GANHAS / GASTAS</small></div><div class="event-kpi"><b>${economyLedger.earned.energy.toLocaleString("pt-BR")} / ${economyLedger.spent.energy.toLocaleString("pt-BR")}</b><small>ENERGIA · GANHA / GASTA</small></div><div class="event-kpi"><b>${economyLedger.earned.fragments.toLocaleString("pt-BR")} / ${economyLedger.spent.fragments.toLocaleString("pt-BR")}</b><small>FRAGMENTOS · GANHOS / GASTOS</small></div></div><div class="event-section-title">ORIGEM DAS MOEDAS GANHAS · HISTÓRICO ACUMULADO</div><div class="event-kpis"><div class="event-kpi"><b>${economyLedger.coinSources.collection.toLocaleString("pt-BR")}</b><small>COLETAS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.fusion.toLocaleString("pt-BR")}</b><small>FUSÕES · ATÉ 2.25.1</small></div><div class="event-kpi"><b>${economyLedger.coinSources.portal.toLocaleString("pt-BR")}</b><small>PORTAIS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.challenge.toLocaleString("pt-BR")}</b><small>DESAFIOS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.other.toLocaleString("pt-BR")}</b><small>OUTRAS</small></div></div><div class="event-section-title">FUSÕES POR VALOR RESULTANTE</div><div class="event-bars">${bars||'<div class="event-empty">Nenhuma fusão registrada.</div>'}</div><div class="event-section-title">ATIVAÇÕES DE PORTAIS</div><div class="event-bars">${portalBars||'<div class="event-empty">Nenhuma ativação registrada.</div>'}</div><div class="event-section-title">LINHA DO TEMPO · ${filtered.length} EVENTOS</div><div class="event-filters">${filters.map(([key,label])=>`<button type="button" data-event-filter="${key}" class="${filter===key?'active':''}">${label}</button>`).join("")}</div><div class="event-list">${rows||'<div class="event-empty">Nenhum evento nesta categoria.</div>'}</div><p style="margin-top:9px;font-size:9px;color:#9182b0">As últimas ${MAX_SAVED_MATCHES} partidas encerradas são preservadas neste dispositivo. O histórico rápido continua limitado aos 40 eventos mais recentes.</p>`;
+  host.innerHTML=`<div class="event-match-select"><label for="eventMatchSelect">JORNADA</label><select id="eventMatchSelect">${options}</select></div>${matchMeta}<div class="event-kpis"><div class="event-kpi"><b>${source.length}</b><small>EVENTOS NA PARTIDA</small></div><div class="event-kpi"><b>${counts.fusion}</b><small>FUSÕES</small></div><div class="event-kpi"><b>${counts.portal}</b><small>EVENTOS DE PORTAL</small></div><div class="event-kpi"><b>${counts.ability}</b><small>HABILIDADES</small></div></div><div class="event-section-title">ECONOMIA TOTAL · NESTE DISPOSITIVO</div><div class="event-kpis"><div class="event-kpi"><b>${economyLedger.earned.coins.toLocaleString("pt-BR")} / ${economyLedger.spent.coins.toLocaleString("pt-BR")}</b><small>MOEDAS · GANHAS / GASTAS</small></div><div class="event-kpi"><b>${economyLedger.earned.fragments.toLocaleString("pt-BR")} / ${economyLedger.spent.fragments.toLocaleString("pt-BR")}</b><small>FRAGMENTOS · GANHOS / GASTOS</small></div></div><div class="event-section-title">ORIGEM DAS MOEDAS GANHAS · HISTÓRICO ACUMULADO</div><div class="event-kpis"><div class="event-kpi"><b>${economyLedger.coinSources.collection.toLocaleString("pt-BR")}</b><small>COLETAS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.fusion.toLocaleString("pt-BR")}</b><small>FUSÕES · ATÉ 2.25.1</small></div><div class="event-kpi"><b>${economyLedger.coinSources.portal.toLocaleString("pt-BR")}</b><small>PORTAIS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.challenge.toLocaleString("pt-BR")}</b><small>DESAFIOS</small></div><div class="event-kpi"><b>${economyLedger.coinSources.other.toLocaleString("pt-BR")}</b><small>OUTRAS</small></div></div><div class="event-section-title">FUSÕES POR VALOR RESULTANTE</div><div class="event-bars">${bars||'<div class="event-empty">Nenhuma fusão registrada.</div>'}</div><div class="event-section-title">ATIVAÇÕES DE PORTAIS</div><div class="event-bars">${portalBars||'<div class="event-empty">Nenhuma ativação registrada.</div>'}</div><div class="event-section-title">LINHA DO TEMPO · ${filtered.length} EVENTOS</div><div class="event-filters">${filters.map(([key,label])=>`<button type="button" data-event-filter="${key}" class="${filter===key?'active':''}">${label}</button>`).join("")}</div><div class="event-list">${rows||'<div class="event-empty">Nenhum evento nesta categoria.</div>'}</div><p style="margin-top:9px;font-size:9px;color:#9182b0">As últimas ${MAX_SAVED_MATCHES} partidas encerradas são preservadas neste dispositivo. O histórico rápido continua limitado aos 40 eventos mais recentes.</p>`;
   host.querySelector("#eventMatchSelect").addEventListener("change",e=>renderEventDashboard(filter,e.target.value));
   host.querySelectorAll("[data-event-filter]").forEach(button=>button.addEventListener("click",()=>renderEventDashboard(button.dataset.eventFilter,selected?String(selected.id):"current")));
  }
@@ -1052,7 +1050,7 @@ html,body{background:#05040a;color:var(--text)}
   if(rift.type==="destroy"){
    const lost=tile.value;board[rift.pos]=null;createCollectible("fragment",rift.pos);const msg=`Peça ${lost} consumida; célula liberada e fragmento λ posicionado para coleta.`;recordEvent("PORTAL −",msg,{operation:"destroy",value:lost,position:rift.pos});return `DESTRUIÇÃO! ${msg}`;
   }
-  const before=tile.value;tile.value*=2;lastPortalOutputValue=tile.value;score+=tile.value;addReward("energy",1);const msg=`${before} transformada em ${tile.value}. +${tile.value} pontos, +1 energia e +1 fragmento λ.`;recordEvent("PORTAL ↑",msg,{operation:"transform",inputValue:before,outputValue:tile.value,points:tile.value});return `TRANSFORMAÇÃO! ${msg}`;
+  const before=tile.value;tile.value*=2;lastPortalOutputValue=tile.value;score+=tile.value;const msg=`${before} transformada em ${tile.value}. +${tile.value} pontos e +1 fragmento λ.`;recordEvent("PORTAL ↑",msg,{operation:"transform",inputValue:before,outputValue:tile.value,points:tile.value});return `TRANSFORMAÇÃO! ${msg}`;
  }
  function cancelPortalSynthesis(){
   pendingPortalSynthesis=null;
@@ -1097,35 +1095,6 @@ html,body{background:#05040a;color:var(--text)}
   $("message").textContent=`Portal de ${portalMeta[type].name.toLowerCase()} sintetizado. Atravesse-o em um movimento normal para ativar seu efeito.`;
   toast(`PORTAL SINTETIZADO: ${portalMeta[type].name.toUpperCase()} · −${ECONOMY_COSTS.synthesize} ✦`);
   return true;
- }
-
- function openEnergyOperations(){
-  if(over){toast("A partida terminou. Operações indisponíveis.");return}
-  showDialog("Operações de energia",`Saldo: ${inventory.energy} energia.\n\nRecalibrar peça: sorteia novamente a próxima peça, mantendo 80% para 2 e 20% para 4. Custo: ${ECONOMY_COSTS.recalibrate}.\n\nReforçar coleta: acrescenta até 2 movimentos ao prazo de uma coleta ativa, limite de 6. Custo: ${ECONOMY_COSTS.reinforcePickup}.`,[
-   {label:`Recalibrar peça · ${ECONOMY_COSTS.recalibrate} ϟ`,action:recalibrateNextTile},
-   {label:`Reforçar coleta · ${ECONOMY_COSTS.reinforcePickup} ϟ`,action:openPickupReinforcement},
-   {label:"Cancelar",primary:true,action:closeDialog}
-  ]);
- }
- function recalibrateNextTile(){
-  if(inventory.energy<ECONOMY_COSTS.recalibrate){toast(`Energia insuficiente. Custo: ${ECONOMY_COSTS.recalibrate} ϟ.`);return}
-  const queued=pendingSpawns.length>0,before=queued?pendingSpawns[0]:nextValue;saveState();spendResource("energy",ECONOMY_COSTS.recalibrate);const after=randomTile();if(queued)pendingSpawns[0]=after;else nextValue=after;
-  recordEvent("OPERAÇÃO DE ENERGIA",`Próxima peça recalibrada: ${before} → ${after}. Custo: ${ECONOMY_COSTS.recalibrate} energia.`,{operation:"recalibrate-next-tile",inputValue:before,outputValue:after,cost:ECONOMY_COSTS.recalibrate});
-  closeDialog();render();$("message").textContent=`Próxima peça recalibrada: ${after}.`;toast(`RECALIBRAGEM · −${ECONOMY_COSTS.recalibrate} ϟ`);
- }
- function openPickupReinforcement(){
-  if(!collectibles.length){toast("Não há coletas ativas para reforçar.");return}
-  if(inventory.energy<ECONOMY_COSTS.reinforcePickup){toast(`Energia insuficiente. Custo: ${ECONOMY_COSTS.reinforcePickup} ϟ.`);return}
-  const names={coin:"Moedas",energy:"Energia",fragment:"Fragmentos λ"};
-  showDialog("Reforçar coleta","Escolha uma coleta ativa. O reforço acrescenta até 2 movimentos ao prazo, com limite de 6.",collectibles.map((item,index)=>({label:`${names[item.type]} · ${item.ttl} movimentos`,action:()=>reinforcePickup(index)})).concat([{label:"Voltar",primary:true,action:openEnergyOperations}]));
- }
- function reinforcePickup(index){
-  const item=collectibles[index];if(!item){closeDialog();toast("A coleta selecionada não está mais disponível.");return}
-  if(inventory.energy<ECONOMY_COSTS.reinforcePickup){closeDialog();toast(`Energia insuficiente. Custo: ${ECONOMY_COSTS.reinforcePickup} ϟ.`);return}
-  if(item.ttl>=6){closeDialog();toast("Esta coleta já está no limite de duração.");return}
-  const before=item.ttl,after=Math.min(6,before+2);saveState();spendResource("energy",ECONOMY_COSTS.reinforcePickup);item.ttl=after;
-  recordEvent("OPERAÇÃO DE ENERGIA",`Coleta ${item.type} reforçada: ${before} → ${after} movimentos. Custo: ${ECONOMY_COSTS.reinforcePickup} energia.`,{operation:"reinforce-pickup",pickupType:item.type,cost:ECONOMY_COSTS.reinforcePickup});
-  closeDialog();render();$("message").textContent=`Coleta reforçada: ${after} movimentos restantes.`;toast(`COLETA REFORÇADA · −${ECONOMY_COSTS.reinforcePickup} ϟ`);
  }
 
  function stabilizeActivePortal(){
@@ -1253,7 +1222,7 @@ html,body{background:#05040a;color:var(--text)}
   for(let line=0;line<N;line++){
    const ids=lineIndices(dir,line),tiles=ids.map(i=>board[i]).filter(Boolean),out=[];
    for(let j=0;j<tiles.length;j++){const current=tiles[j],next=tiles[j+1];if(next&&current.value===next.value){const result={value:current.value*2};out.push(result);recordEvent("FUSÃO",`${current.value} + ${next.value} → ${result.value}.`,{inputValue:current.value,outputValue:result.value,turn:turns+1});score+=result.value;largestFusion=Math.max(largestFusion,result.value);
-    if(result.value>=32)addReward("energy",1);
+    
     awardMilestone(result.value)
     merges++;j++;}else out.push({...current});}
    for(let j=0;j<N;j++){const pos=ids[j],value=out[j]||null;if(JSON.stringify(board[pos])!==JSON.stringify(value))changed=true;board[pos]=value;}
@@ -1287,14 +1256,8 @@ html,body{background:#05040a;color:var(--text)}
   if(collectedCount)matchStats.movesWithCollection++;
   if(portalWasActivated)matchStats.movesWithPortal++;
   if(merges){
-   // Durante desafios, fusões podem gerar energia, mas nunca novas coletas de moedas.
-   if(activeRiskChallenge)spawnCollectible("energy");
-   else{
-    const maxTile=Math.max(0,...board.filter(Boolean).map(t=>t.value));
-    const coinChance=maxTile>=1024?0.25:maxTile>=512?0.40:maxTile>=128?0.60:0.80;
-    const kind=Math.random()<coinChance?"coin":"energy";
-    spawnCollectible(kind);
-   }
+   // Fusões geram coletas de moedas. Durante desafios, a geração fica suspensa.
+   if(!activeRiskChallenge)spawnCollectible("coin");
   }
   matchBestFusion=Math.max(matchBestFusion,largestFusion);
   const challengeResult=updateRiskChallenge(Math.max(largestFusion,lastPortalOutputValue));
@@ -1364,8 +1327,8 @@ html,body{background:#05040a;color:var(--text)}
    else finishBlockedGame();
   }
  }
- function probability(){showDialog("Eventos e recompensas","A cada movimento válido existe 18% de chance de surgir um portal, desde que não exista outro ativo. Portais duram até 3 movimentos. Ativar qualquer portal concede 1 fragmento λ; duplicação concede 5 moedas; transformação concede 1 energia. Fusões podem gerar uma coleta de moeda ou energia; fusões de 32 ou mais também concedem 1 energia diretamente. Recolher uma moeda concede 3 moedas. No máximo duas coletas ficam no tabuleiro ao mesmo tempo, uma por tipo. Para recolher: moeda exige peça 4+, energia 8+ e fragmento λ 16+. Peças menores não consomem o item; a coleta continua contando seu prazo. Recompensas adicionais aguardam na fila e aparecem quando uma coleta é recolhida ou expira.",[ {label:"Entendi",primary:true,action:closeDialog}]);}
- function help(){showDialog("Como jogar Lambda Fusion",`1. Deslize o tabuleiro ou use as setas.\n\n2. Peças iguais se fundem e dobram de valor.\n\n3. Depois de cada movimento válido surge uma peça: 2 em 80% dos casos ou 4 em 20%.\n\n4. Existe 18% de chance de aparecer um portal, desde que não haja outro ativo. Ele dura até 3 movimentos.\n\n5. Portais: × duplica a peça e concede moedas; − consome a peça e libera espaço; ↑ dobra o valor e concede energia. Ativar qualquer portal concede fragmento λ.\n\n6. Habilidade λ: sintetize manualmente um portal por 20 fragmentos, escolhendo uma célula vazia. A síntese não consome movimento nem gera recompensas extras.\\n\\n7. Fusões podem gerar uma coleta de moeda ou energia; fusões de 32 ou mais também concedem 1 energia diretamente. Recolher uma moeda concede 3 moedas. Coletas aparecem no tabuleiro: ◉ moedas, ϟ energia e ✦ fragmentos λ. Encoste uma peça na célula para recolher. Os recursos permanecem entre partidas.\n\n8. Colapso de emergência: se o tabuleiro bloquear e você tiver 15 fragmentos λ, poderá remover a linha central ou a coluna central uma única vez por partida. A ação não concede recompensas nem desloca as demais peças.\n\nObjetivo: alcançar 2048. Se não houver movimentos possíveis e o colapso não for utilizado, a partida termina.`,[{label:"Entendi",primary:true,action:closeDialog}]);}
+ function probability(){showDialog("Eventos e recompensas","A cada movimento válido existe 18% de chance de surgir um portal, desde que não exista outro ativo. Portais duram até 3 movimentos. Ativar qualquer portal concede 1 fragmento λ; duplicação concede 5 moedas. Fusões podem gerar coletas de moedas. Recolher uma moeda concede 3 moedas. No máximo duas coletas ficam no tabuleiro ao mesmo tempo, uma por tipo. Para recolher: moeda exige peça 4+ e fragmento λ 16+. Peças menores não consomem o item; a coleta continua contando seu prazo. Recompensas adicionais aguardam na fila e aparecem quando uma coleta é recolhida ou expira.",[ {label:"Entendi",primary:true,action:closeDialog}]);}
+ function help(){showDialog("Como jogar Lambda Fusion",`1. Deslize o tabuleiro ou use as setas.\n\n2. Peças iguais se fundem e dobram de valor.\n\n3. Depois de cada movimento válido surge uma peça: 2 em 80% dos casos ou 4 em 20%.\n\n4. Existe 18% de chance de aparecer um portal, desde que não haja outro ativo. Ele dura até 3 movimentos.\n\n5. Portais: × duplica a peça e concede moedas; − consome a peça e libera espaço; ↑ dobra o valor e concede pontos. Ativar qualquer portal concede fragmento λ.\n\n6. Habilidade λ: sintetize manualmente um portal por 20 fragmentos, escolhendo uma célula vazia. A síntese não consome movimento nem gera recompensas extras.\\n\\n7. Fusões podem gerar coletas de moedas. Recolher uma moeda concede 3 moedas. Coletas aparecem no tabuleiro: ◉ moedas e ✦ fragmentos λ. Encoste uma peça na célula para recolher. Os recursos permanecem entre partidas.\n\n8. Colapso de emergência: se o tabuleiro bloquear e você tiver 15 fragmentos λ, poderá remover a linha central ou a coluna central uma única vez por partida. A ação não concede recompensas nem desloca as demais peças.\n\nObjetivo: alcançar 2048. Se não houver movimentos possíveis e o colapso não for utilizado, a partida termina.`,[{label:"Entendi",primary:true,action:closeDialog}]);}
  // Keyboard controls.
  document.addEventListener("keydown",e=>{
   const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
@@ -1375,7 +1338,7 @@ html,body{background:#05040a;color:var(--text)}
  document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>move(b.dataset.dir)));
  $("portalHelp").addEventListener("click",showEventLog);
  $("lambdaAbility").addEventListener("click",openLambdaAbilities);
- $("temporalStabilizer").addEventListener("click",stabilizeActivePortal);$("energyOperations").addEventListener("click",openEnergyOperations);
+ $("temporalStabilizer").addEventListener("click",stabilizeActivePortal);
  $("board").addEventListener("click",e=>{
   if(!pendingPortalSynthesis)return;
   const cell=e.target.closest(".cell");
