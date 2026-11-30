@@ -62,11 +62,11 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2p
 @keyframes pulse{50%{opacity:.45;transform:scale(.88)}}
 .pickup-hint{min-height:17px;margin:4px 0 2px;text-align:center;color:#ffd76a;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 0 8px #ffd34e55}.mechanic-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 9px;margin:5px 2px 0;color:#a99bc9;font-size:8px}.mechanic-legend b{font-size:12px;margin-right:2px}.legend-portal{color:#63e6a5}.legend-destroy{color:#ff687f}.legend-transform{color:#69d9ff}.legend-coin{color:#ffd34e}.legend-energy{color:#55dceb}.legend-fragment{color:#ff776d}
 .board-caption{text-align:center;font-size:8px;color:#8e80b4;letter-spacing:.18em;margin-top:9px}
-.wallet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:5px 0 8px}
+.wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 8px}
 .wallet-item{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 3px;border:1px solid #60448699;border-radius:11px;background:linear-gradient(145deg,#1d1238dd,#100a25dd)}
 .wallet-icon{font-size:18px;line-height:1;filter:drop-shadow(0 0 5px currentColor)}
 .wallet-value{font-size:13px;font-weight:950;font-variant-numeric:tabular-nums;color:#fff;overflow:hidden;text-overflow:ellipsis}
-.wallet-item.coins .wallet-icon{color:#ffd34e}.wallet-item.energy .wallet-icon{color:#55dceB}.wallet-item.badges .wallet-icon{color:#d58aff}.wallet-item.fragments .wallet-icon{color:#ff776d}
+.wallet-item.coins .wallet-icon{color:#ffd34e}.wallet-item.energy .wallet-icon{color:#55dceB}.wallet-item.fragments .wallet-icon{color:#ff776d}
 .cell{isolation:isolate}
 .cell.pickup-target{border:2px solid #ffd34e!important;box-shadow:inset 0 0 18px #ffd34e35,0 0 12px #ffd34e66;background:linear-gradient(145deg,#4a371d99,#24172dcc)!important;animation:pickupTargetPulse 1.05s ease-in-out infinite}
 .cell.pickup-target:before{inset:5px;border:1px dashed #ffd34e88}
@@ -740,7 +740,6 @@ html,body{background:#05040a;color:var(--text)}
 <section class="wallet" aria-label="Coleção permanente">
  <div class="wallet-item coins"><span class="wallet-icon">◉</span><span class="wallet-value" id="coins">0</span></div>
  <div class="wallet-item energy"><span class="wallet-icon">ϟ</span><span class="wallet-value" id="energy">0</span></div>
- <div class="wallet-item badges"><span class="wallet-icon">♛</span><span class="wallet-value" id="badges">0</span></div>
  <div class="wallet-item fragments"><span class="wallet-icon">✦</span><span class="wallet-value" id="fragments">0</span></div>
 </section>
 <section class="stats">
@@ -797,8 +796,8 @@ html,body{background:#05040a;color:var(--text)}
   };
  }
  const MAX_COLLECTIBLES=2;
- const inventory={coins:0,energy:0,badges:0,fragments:0};
- const ECONOMY_COSTS={synthesize:20,stabilize:12,collapse:15,recalibrate:20,reinforcePickup:30,portalPulse:50};
+ const inventory={coins:0,energy:0,fragments:0};
+ const ECONOMY_COSTS={synthesize:20,stabilize:12,collapse:15,recalibrate:20,reinforcePickup:30};
  const RESOURCE_KEYS=["coins","energy","fragments"];
  const economyLedger={earned:{coins:0,energy:0,fragments:0},spent:{coins:0,energy:0,fragments:0},coinSources:{collection:0,fusion:0,portal:0,challenge:0,other:0}};
  
@@ -825,13 +824,13 @@ html,body{background:#05040a;color:var(--text)}
  try{const saved=JSON.parse(localStorage.getItem(INVENTORY_KEY)||"{}");for(const k of Object.keys(inventory))inventory[k]=Math.max(0,Number(saved[k])||0);(saved.milestones||[]).forEach(x=>milestones.add(Number(x)));if(saved.economyLedger){for(const b of ["earned","spent"])for(const k of RESOURCE_KEYS)economyLedger[b][k]=Math.max(0,Number(saved.economyLedger[b]?.[k])||0);for(const k of Object.keys(economyLedger.coinSources))economyLedger.coinSources[k]=Math.max(0,Number(saved.economyLedger.coinSources?.[k])||0)}}catch{}
  function saveInventory(){try{localStorage.setItem(INVENTORY_KEY,JSON.stringify({...inventory,milestones:[...milestones],economyLedger}))}catch{}}
  function spendResource(type,amount,source="other"){if(!RESOURCE_KEYS.includes(type)||!Number.isFinite(amount)||amount<=0||inventory[type]<amount)return false;inventory[type]-=amount;economyLedger.spent[type]+=amount;saveInventory();return true;}
- function awardMilestone(value){if([256,512,1024,2048].includes(value)&&!milestones.has(value)){milestones.add(value);addReward("badges",1);toast(`MARCO ${value}! +1 INSÍGNIA`)}}
+ function awardMilestone(value){if([256,512,1024,2048].includes(value)&&!milestones.has(value)){milestones.add(value);saveInventory();toast(`MARCO ${value} ALCANÇADO`)}}
  function addReward(type,amount,source="other"){
   if(!inventory.hasOwnProperty(type)||amount<=0)return;
   inventory[type]+=amount;
   if(type==="coins"){matchCoinsEarned+=amount;if(source==="collection"||source==="portal")matchEligibleCoins+=amount;economyLedger.coinSources[source in economyLedger.coinSources?source:"other"]+=amount;}if(RESOURCE_KEYS.includes(type))economyLedger.earned[type]+=amount;
   saveInventory();
-  const el=document.querySelector(".wallet-item."+({coins:"coins",energy:"energy",badges:"badges",fragments:"fragments"}[type]));
+  const el=document.querySelector(".wallet-item."+({coins:"coins",energy:"energy",fragments:"fragments"}[type]));
   if(el){el.classList.remove("rewarded");void el.offsetWidth;el.classList.add("rewarded");setTimeout(()=>el.classList.remove("rewarded"),700)}
  }
  function updateBest(){if(score>best){best=score;safeSet("lambda-fusion-best",best)}}
@@ -1102,10 +1101,9 @@ html,body{background:#05040a;color:var(--text)}
 
  function openEnergyOperations(){
   if(over){toast("A partida terminou. Operações indisponíveis.");return}
-  showDialog("Operações de energia",`Saldo: ${inventory.energy} energia.\n\nRecalibrar peça: sorteia novamente a próxima peça, mantendo 80% para 2 e 20% para 4. Custo: ${ECONOMY_COSTS.recalibrate}.\n\nReforçar coleta: acrescenta até 2 movimentos ao prazo de uma coleta ativa, limite de 6. Custo: ${ECONOMY_COSTS.reinforcePickup}.\n\nPulso de portal: acrescenta 1 movimento à duração do portal, limite de 6. Custo: ${ECONOMY_COSTS.portalPulse}.`,[
+  showDialog("Operações de energia",`Saldo: ${inventory.energy} energia.\n\nRecalibrar peça: sorteia novamente a próxima peça, mantendo 80% para 2 e 20% para 4. Custo: ${ECONOMY_COSTS.recalibrate}.\n\nReforçar coleta: acrescenta até 2 movimentos ao prazo de uma coleta ativa, limite de 6. Custo: ${ECONOMY_COSTS.reinforcePickup}.`,[
    {label:`Recalibrar peça · ${ECONOMY_COSTS.recalibrate} ϟ`,action:recalibrateNextTile},
    {label:`Reforçar coleta · ${ECONOMY_COSTS.reinforcePickup} ϟ`,action:openPickupReinforcement},
-   {label:`Pulso de portal · ${ECONOMY_COSTS.portalPulse} ϟ`,action:energyPortalPulse},
    {label:"Cancelar",primary:true,action:closeDialog}
   ]);
  }
@@ -1128,15 +1126,6 @@ html,body{background:#05040a;color:var(--text)}
   const before=item.ttl,after=Math.min(6,before+2);saveState();spendResource("energy",ECONOMY_COSTS.reinforcePickup);item.ttl=after;
   recordEvent("OPERAÇÃO DE ENERGIA",`Coleta ${item.type} reforçada: ${before} → ${after} movimentos. Custo: ${ECONOMY_COSTS.reinforcePickup} energia.`,{operation:"reinforce-pickup",pickupType:item.type,cost:ECONOMY_COSTS.reinforcePickup});
   closeDialog();render();$("message").textContent=`Coleta reforçada: ${after} movimentos restantes.`;toast(`COLETA REFORÇADA · −${ECONOMY_COSTS.reinforcePickup} ϟ`);
- }
- function energyPortalPulse(){
-  if(!rifts.length){toast("Não há portal ativo para receber o pulso.");return}
-  const portal=rifts[0],before=portal.ttl,after=Math.min(6,before+1);
-  if(after===before){toast("O portal já está no limite de 6 movimentos.");return}
-  if(inventory.energy<ECONOMY_COSTS.portalPulse){toast(`Energia insuficiente. Custo: ${ECONOMY_COSTS.portalPulse} ϟ.`);return}
-  saveState();spendResource("energy",ECONOMY_COSTS.portalPulse);portal.ttl=after;
-  recordEvent("OPERAÇÃO DE ENERGIA",`Pulso aplicado ao portal ${portalMeta[portal.type].name.toLowerCase()}: ${before} → ${after} movimentos. Custo: ${ECONOMY_COSTS.portalPulse} energia.`,{operation:"portal-pulse",portalType:portal.type,cost:ECONOMY_COSTS.portalPulse});
-  render();$("message").textContent=`Pulso aplicado: portal com ${after} movimentos restantes.`;toast(`PULSO DE PORTAL · −${ECONOMY_COSTS.portalPulse} ϟ`);
  }
 
  function stabilizeActivePortal(){
